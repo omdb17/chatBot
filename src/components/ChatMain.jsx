@@ -1,22 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import Message from "./Message";
+import useChatBotAi from "../hooks/useChatBotAi";
 
 const ChatMain = () => {
-  const [messages, setMessages] = useState([
-    { text: "Hello! How can I assist you today?", sender: "bot" },
-  ]);
-  const [newMessage, setNewMessage] = useState("");
-
-  const handleSend = () => {
-    if (newMessage.trim() !== "") {
-      setMessages([
-        ...messages,
-        { text: newMessage, sender: "user" },
-        { text: "This is a bot response", sender: "bot" },
-      ]);
-      setNewMessage("");
-    }
-  };
+  const { messages, newMessage, setNewMessage, sendMessage } = useChatBotAi();
 
   return (
     <div className="flex h-screen justify-center bg-gray-100">
@@ -36,7 +23,7 @@ const ChatMain = () => {
             onChange={(e) => setNewMessage(e.target.value)}
           />
           <button
-            onClick={handleSend}
+            onClick={sendMessage}
             className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
           >
             Send
